@@ -4,3 +4,10 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+      DAGU_PORT: 8080
+      DAGU_HOME: /var/lib/dagu
+    ports:
+      - "10012:8080"
+    volumes:
+      - ./data:/var/lib/dagu
+    command: ["dagu", "start-all"]

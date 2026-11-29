@@ -4,7 +4,7 @@ TOS 应用仓库说明：Dagu 的容器化部署与应用中心打包准备。
 
 ## 应用简介
 
-Dagu 是一个可在自有 NAS 上运行的容器应用。
+Dagu 是一个轻量级工作流编排与定时任务服务，可在 Web UI 中管理 DAG、历史记录、日志和设置。
 
 - 上游项目：https://docs.dagu.cloud/
 - Docker 镜像：balantj/dagu:v1.0.7
@@ -25,7 +25,7 @@ Dagu 是一个可在自有 NAS 上运行的容器应用。
 docker run -d --name dagu --restart unless-stopped -e TZ=Asia/Shanghai balantj/dagu:v1.0.7
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+官方 Docker 部署使用容器端口 8080、`DAGU_HOME=/var/lib/dagu`，并以 `dagu start-all` 启动；本 TOS 包映射宿主端口 10012，持久化 `/var/lib/dagu`。
 
 ## 配置与数据
 
